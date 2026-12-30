@@ -1,1 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate AI - Your Learning Partner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f4f6ff}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252d45}
+.logo{font-size:24px;font-weight:bold;color:#8b9cff}
+.logo span{color:white}
+.hero{text-align:center;padding:65px 20px 35px}
+.hero h1{font-size:clamp(32px,6vw,55px);margin:10px}
+.hero p{color:#aab3cb;line-height:1.7}
+.tag{color:#9aaaff;background:#1c2545;padding:8px 14px;border-radius:20px}
+main{max-width:900px;margin:20px auto;padding:20px}
+.panel{background:#151d33;border:1px solid #293550;border-radius:18px;padding:25px;margin-bottom:20px}
+h2{margin-top:0}
+textarea,select{width:100%;padding:15px;border-radius:10px;border:1px solid #394665;background:#0d1528;color:white;margin:10px 0;font-size:16px}
+button{background:#7185ff;color:white;border:0;padding:13px 20px;border-radius:10px;font-size:15px;cursor:pointer;margin-top:10px}
+button:hover{background:#596ee8}
+#answer{white-space:pre-wrap;line-height:1.7;color:#d9e0f5;margin-top:20px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.feature{background:#1c2741;padding:20px;border-radius:13px}
+.feature h3{color:#9aaaff}
+footer{text-align:center;padding:30px;color:#8490aa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">StudyMate <span>AI</span></div>
+<span class="tag">Learn smarter</span>
+</header>
 
+<section class="hero">
+<span class="tag">YOUR PERSONAL STUDY SPACE</span>
+<h1>Make learning <span style="color:#8b9cff">easier.</span></h1>
+<p>Understand difficult topics, practise questions, and organize your learning.</p>
+</section>
+
+<main>
+<section class="panel">
+<h2>Ask StudyMate</h2>
+<p>What would you like to learn today?</p>
+
+<select id="subject">
+<option>General</option>
+<option>Mathematics</option>
+<option>Science</option>
+<option>Physics</option>
+<option>Chemistry</option>
+<option>Biology</option>
+<option>History</option>
+<option>English</option>
+<option>Computer Science</option>
+</select>
+
+<textarea id="question" rows="5" placeholder="Type your question here..."></textarea>
+
+<button onclick="askQuestion()">Ask StudyMate</button>
+<div id="answer"></div>
+</section>
+
+<section class="panel">
+<h2>What you can do</h2>
+<div class="features">
+<div class="feature">
+<h3>Understand</h3>
+<p>Break difficult topics into simpler ideas.</p>
+</div>
+<div class="feature">
+<h3>Practise</h3>
+<p>Work through questions and exercises.</p>
+</div>
+<div class="feature">
+<h3>Summarize</h3>
+<p>Turn long lessons into useful notes.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+StudyMate AI · An open-source learning project
+</footer>
+
+<script>
+function askQuestion(){
+const question=document.getElementById("question").value.trim();
+const subject=document.getElementById("subject").value;
+const answer=document.getElementById("answer");
+
+if(!question){
+answer.textContent="Please enter a question first.";
+return;
+}
+
+answer.textContent="Your question has been submitted locally. The AI service has not been connected yet. This is the first version of StudyMate AI.";
+
+}
+</script>
+</body>
+</html>
